@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reynal Ree Ponce | Digital Architect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --void: #050505;
+            --ink: #0a0a0a;
+            --charcoal: #141414;
+            --neon-cyan: #00f0ff;
+            --neon-pink: #ff006e;
+            --neon-purple: #8338ec;
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --text-muted: #444444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--void);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--neon-cyan);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 240, 255, 0.1);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.3s ease;
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--neon-pink);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--neon-cyan);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            20% { clip: rect(6px, 9999px, 14px, 0); }
+            40% { clip: rect(89px, 9999px, 44px, 0); }
+            60% { clip: rect(12px, 9999px, 63px, 0); }
+            80% { clip: rect(54px, 9999px, 28px, 0); }
+            100% { clip: rect(23px, 9999px, 76px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 99px, 0); }
+            20% { clip: rect(34px, 9999px, 11px, 0); }
+            40% { clip: rect(2px, 9999px, 83px, 0); }
+            60% { clip: rect(78px, 9999px, 44px, 0); }
+            80% { clip: rect(12px, 9999px, 56px, 0); }
+            100% { clip: rect(91px, 9999px, 33px, 0); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: transparent;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: -2px;
+        }
+
+        .logo span {
+            color: var(--neon-cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--neon-cyan);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            width: 100%;
+            padding: 10rem 5% 5rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Grid Background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Home Section */
+        #home {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--neon-cyan);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hero-label::before {
+            content: '';
+            width: 50px;
+            height: 1px;
+            background: var(--neon-cyan);
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.9;
+            margin-bottom: 2rem;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 3rem;
+            background: transparent;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-cyan);
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .hero-cta:hover {
+            color: var(--void);
+        }
+
+        .hero-cta:hover::before {
+            left: 0;
+        }
+
+        /* Floating Elements */
+        .floating-shapes {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            top: 20%;
+            right: 10%;
+            border-radius: 50%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            right: 25%;
+            transform: rotate(45deg);
+            animation-delay: -5s;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            top: 30%;
+            right: 30%;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        /* About Section */
+        #about {
+            background: var(--ink);
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 5rem;
+        }
+
+        .section-number {
+            font-size: 0.9rem;
+            color: var(--neon-pink);
+            margin-bottom: 1rem;
+            display: block;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-frame {
+            width: 350px;
+            height: 450px;
+            border: 2px solid var(--neon-purple);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-frame::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--neon-cyan);
+            z-index: -1;
+        }
+
+        .about-initials {
+            font-family: 'Syne', sans-serif;
+            font-size: 8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 4rem;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--charcoal);
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+        }
+
+        /* Skills Section */
+        #skills {
+            background: var(--void);
+        }
+
+        .skills-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-block {
+            background: var(--charcoal);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 2.5rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+
+        .skill-block:hover {
+            border-color: rgba(0, 240, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .skill-block:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--neon-cyan);
+        }
+
+        .skill-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .skill-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .skill-level {
+            margin-top: 1.5rem;
+            height: 2px;
+            background: var(--void);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            position: relative;
+            width: 0;
+            transition: width 1.5s ease;
+        }
+
+        /* Projects Section */
+        #projects {
+            background: var(--ink);
+        }
+
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .project-item {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            padding: 3rem;
+            background: var(--charcoal);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--neon-pink);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .project-item:hover {
+            border-color: rgba(255, 0, 110, 0.3);
+        }
+
+        .project-item:hover::after {
+            transform: scaleY(1);
+        }
+
+        .project-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .project-content h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .project-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.85rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: var(--void);
+            text-align: center;
+            min-height: 80vh;
+        }
+
+        .contact-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            line-height: 1;
+        }
+
+        .contact-email {
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            text-decoration: none;
+            border-bottom: 1px solid var(--neon-cyan);
+            padding-bottom: 0.5rem;
+            transition: all 0.3s;
+            display: inline-block;
+            margin-bottom: 3rem;
+        }
+
+        .contact-email:hover {
+            color: var(--neon-pink);
+            border-color: var(--neon-pink);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        .social-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .social-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--neon-cyan);
+            transition: width 0.3s;
+        }
+
+        .social-link:hover {
+            color: var(--text-primary);
+        }
+
+        .social-link:hover::after {
+            width: 100%;
+        }
+
+        footer {
+            background: var(--void);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid var(--charcoal);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            body { cursor: auto; }
+            .cursor, .cursor-follower { display: none; }
+            
+            .nav-links { display: none; }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .about-frame {
+                width: 250px;
+                height: 350px;
+            }
+            
+            .about-initials {
+                font-size: 5rem;
+            }
+            
+            .project-item {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-row {
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    <div class="grid-bg"></div>
+
+    <nav>
+        <a href="#" class="logo">RRP<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HOME -->
+    <section id="home">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        
+        <div class="hero-content reveal">
+            <div class="hero-label">BS Information Technology</div>
+            <h1 class="hero-title glitch" data-text="REYNAL REE PONCE">REYNAL REE PONCE</h1>
+            <p class="hero-subtitle">Architecting digital experiences at the intersection of code and creativity. Building the future, one pixel at a time.</p>
+            <a href="#projects" class="hero-cta">
+                <span>Explore Work</span>
+                <span>→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-header reveal">
+            <span class="section-number">01</span>
+            <h2 class="section-title">Profile</h2>
+        </div>
+        
+        <div class="about-grid">
+            <div class="about-visual reveal">
+                <div class="about-frame">
+                    <div class="about-initials">RRP</div>
+                </div>
+            </div>
+            
+            <div class="about-content reveal">
+                <p>I'm Reynal Ree Ponce, a third-year Information Technology student with a passion for pushing the boundaries of web development. My approach combines technical precision with artistic vision, creating digital experiences that are both functional and visually striking.</p>
+                <p>Specializing in modern frontend architectures and interactive design, I transform complex problems into elegant, user-centric solutions. Every line of code is an opportunity to innovate.</p>
+                
+                <div class="stats-row">
+                    <div class="stat">
+                        <span class="stat-value">3rd</span>
+                        <span class="stat-label">Year</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">15+</span>
+                        <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">∞</span>
+                        <span class="stat-label">Passion</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="section-header reveal">
+            <span class="section-number">02</span>
+            <h2 class="section-title">Capabilities</h2>
+        </div>
+        
+        <div class="skills-matrix">
+            <div class="skill-block reveal">
+                <div class="skill-icon">⚡</div>
+                <h3 class="skill-name">Frontend Architecture</h3>
+                <p class="skill-desc">Building responsive, performant interfaces with modern frameworks and semantic HTML.</p>
+                <div class="skill-level"><div class="skill-fill" data-width="95"></div></div>
+            </div>
+            
+            <div class="skill-block reveal">
+                <div class="skill-icon">🔮</div>
+                <h3 class="skill-name">Interactive Design</h3>
+                <p class="skill-desc">Creating immersive user experiences through animation and micro-interactions.</p>
+                <div class="skill-level"><div class="skill-fill" data-width="90"></div></div>
+            </div>
+            
+            <div class="skill-block reveal">
+                <div class="skill-icon">🚀</div>
+                <h3 class="skill-name">Backend Systems</h3>
+                <p class="skill-desc">Developing robust APIs and server-side logic with Node.js and modern databases.</p>
+                <div class="skill-level"><div class="skill-fill" data-width="85"></div></div>
+            </div>
+            
+            <div class="skill-block reveal">
+                <div class="skill-icon">🎨</div>
+                <h3 class="skill-name">Creative Coding</h3>
+                <p class="skill-desc">Exploring the artistic potential of code through generative design and WebGL.</p>
+                <div class="skill-level"><div class="skill-fill" data-width="80"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="section-header reveal">
+            <span class="section-number">03</span>
+            <h2 class="section-title">Selected Work</h2>
+        </div>
+        
+        <div class="projects-list">
+            <div class="project-item reveal">
+                <div class="project-num">01</div>
+                <div class="project-content">
+                    <h3>Neon Commerce</h3>
+                    <p>A cyberpunk-inspired e-commerce platform featuring real-time inventory, AR product preview, and crypto payment integration.</p>
+                    <div class="project-meta">
+                        <span>React</span>
+                        <span>Three.js</span>
+                        <span>Node.js</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-item reveal">
+                <div class="project-num">02</div>
+                <div class="project-content">
+                    <h3>Void Task Manager</h3>
+                    <p>Minimalist productivity application with AI-powered task prioritization and immersive focus modes.</p>
+                    <div class="project-meta">
+                        <span>Next.js</span>
+                        <span>TensorFlow.js</span>
+                        <span>PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-item reveal">
+                <div class="project-num">03</div>
+                <div class="project-content">
+                    <h3>Code Visualizer</h3>
+                    <p>Real-time algorithm visualization tool that transforms abstract code into beautiful, interactive animations.</p>
+                    <div class="project-meta">
+                        <span>D3.js</span>
+                        <span>WebGL</span>
+                        <span>TypeScript</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="reveal">
+            <h2 class="contact-title glitch" data-text="LET'S BUILD">LET'S BUILD</h2>
+            <a href="mailto:reynalreeponce@email.com" class="contact-email">reynalreeponce@email.com</a>
+            
+            <div class="social-links">
+                <a href="#" class="social-link">GitHub</a>
+                <a href="#" class="social-link">LinkedIn</a>
+                <a href="#" class="social-link">Twitter</a>
+                <a href="#" class="social-link">Dribbble</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Reynal Ree Ponce. Engineered with precision.</p>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const follower = document.querySelector('.cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                follower.style.left = e.clientX - 10 + 'px';
+                follower.style.top = e.clientY - 10 + 'px';
+            }, 100);
+        });
+
+        // Hover effects for cursor
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(2)';
+                follower.style.transform = 'scale(1.5)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                follower.style.transform = 'scale(1)';
+            });
+        });
+
+        // Reveal on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Animate skill bars
+                    if (entry.target.querySelector('.skill-fill')) {
+                        entry.target.querySelectorAll('.skill-fill').forEach(fill => {
+                            const width = fill.getAttribute('data-width');
+                            setTimeout(() => {
+                                fill.style.width = width + '%';
+                            }, 300);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Glitch effect randomization
+        setInterval(() => {
+            const glitch = document.querySelector('.glitch');
+            if (Math.random() > 0.95) {
+                glitch.style.animation = 'none';
+                setTimeout(() => {
+                    glitch.style.animation = '';
+                }, 100);
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
